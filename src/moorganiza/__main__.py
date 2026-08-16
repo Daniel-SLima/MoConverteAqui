@@ -1,6 +1,6 @@
 """Executable entry point for ``python -m moorganiza``."""
 
-from .ui.main_window import run_app
+from moorganiza.ui.main_window import run_app
 
 
 if __name__ == "__main__":
