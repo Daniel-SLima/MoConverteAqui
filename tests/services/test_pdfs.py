@@ -4,6 +4,7 @@ import pytest
 from pypdf import PdfReader, PdfWriter
 
 from moorganiza.models import JobOptions, Operation, QualityProfile
+from moorganiza.services import pdfs
 from moorganiza.services.pdfs import (
     PasswordProtectedPdfError,
     compress_pdf,
@@ -106,6 +107,7 @@ def test_extract_pages_rejects_non_one_based_unsorted_or_out_of_range_selection(
     assert not target.exists()
 
 
+@pytest.mark.skipif(pdfs.fitz is None, reason="PyMuPDF não está instalado neste ambiente")
 def test_pdf_to_images_writes_one_png_per_page(tmp_path: Path, two_page_pdf: Path):
     results = pdf_to_images(
         two_page_pdf, tmp_path, JobOptions(Operation.PDF_TO_IMAGES)
@@ -118,6 +120,7 @@ def test_pdf_to_images_writes_one_png_per_page(tmp_path: Path, two_page_pdf: Pat
     assert [item.success for item in results] == [True, True]
 
 
+@pytest.mark.skipif(pdfs.fitz is None, reason="PyMuPDF não está instalado neste ambiente")
 def test_compress_pdf_rasterizes_pages_and_warns_that_text_is_not_selectable(
     tmp_path: Path, two_page_pdf: Path
 ):
@@ -133,3 +136,15 @@ def test_compress_pdf_rasterizes_pages_and_warns_that_text_is_not_selectable(
     assert len(PdfReader(target).pages) == 2
     assert any("texto" in warning.lower() and "imagem" in warning.lower() for warning in result.warnings)
     assert two_page_pdf.exists()
+
+
+def test_pdf_rendering_requires_pymupdf_without_creating_output(
+    tmp_path: Path, two_page_pdf: Path, monkeypatch: pytest.MonkeyPatch
+):
+    target = tmp_path / "compressed.pdf"
+    monkeypatch.setattr(pdfs, "fitz", None)
+
+    with pytest.raises(RuntimeError, match="PyMuPDF"):
+        compress_pdf(two_page_pdf, target, JobOptions(Operation.COMPRESS_PDF))
+
+    assert not target.exists()

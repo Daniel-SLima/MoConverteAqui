@@ -121,6 +121,9 @@ def test_images_to_pdf_keeps_user_order(tmp_path: Path, red_png: Path, blue_png:
     from pypdf import PdfReader
 
     assert result.success is True
-    assert len(PdfReader(target).pages) == 2
+    pages = PdfReader(target).pages
+    assert len(pages) == 2
+    assert pages[0].mediabox.width > pages[0].mediabox.height
+    assert pages[1].mediabox.width < pages[1].mediabox.height
     assert red_png.exists()
     assert blue_png.exists()
