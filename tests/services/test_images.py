@@ -1,0 +1,60 @@
+from pathlib import Path
+
+import pytest
+from PIL import Image
+
+from moorganiza.models import JobOptions, Operation
+from moorganiza.services.images import inspect_image, process_image
+
+
+@pytest.fixture
+def rotated_jpeg(tmp_path: Path) -> Path:
+    source = tmp_path / "rotated.jpg"
+    image = Image.new("RGB", (80, 40), color="red")
+    exif = Image.Exif()
+    exif[274] = 6
+    image.save(source, exif=exif)
+    return source
+
+
+@pytest.fixture
+def jpeg_file(tmp_path: Path) -> Path:
+    source = tmp_path / "photo.jpg"
+    Image.new("RGB", (1600, 900), color="blue").save(source)
+    return source
+
+
+def test_inspect_image_reports_file_format_and_dimensions(jpeg_file: Path):
+    info = inspect_image(jpeg_file)
+
+    assert info.path == jpeg_file
+    assert info.format == "JPEG"
+    assert info.width == 1600
+    assert info.height == 900
+
+
+def test_process_image_applies_exif_orientation_and_keeps_original(
+    tmp_path: Path, rotated_jpeg: Path
+):
+    result = process_image(
+        rotated_jpeg,
+        tmp_path / "fixed.jpg",
+        JobOptions(Operation.COMPRESS_IMAGE),
+    )
+
+    assert result.success is True
+    assert Image.open(result.output_path).size == (40, 80)
+    assert rotated_jpeg.exists()
+    assert Image.open(rotated_jpeg).size == (80, 40)
+
+
+def test_low_manual_quality_returns_nonblocking_warning(tmp_path: Path, jpeg_file: Path):
+    result = process_image(
+        jpeg_file,
+        tmp_path / "small.jpg",
+        JobOptions(Operation.COMPRESS_IMAGE, manual_quality=25),
+    )
+
+    assert result.success is True
+    assert result.output_path.exists()
+    assert "legibilidade" in result.warnings[0].lower()
