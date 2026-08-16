@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from moorganiza.models import JobResult
-from moorganiza.services.history import HistoryStore
+from moconverte.models import JobResult
+from moconverte.services.history import HistoryStore
 
 
 def test_history_keeps_newest_entries_and_output_folder(tmp_path):

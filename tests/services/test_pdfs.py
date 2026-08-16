@@ -3,9 +3,9 @@ from pathlib import Path
 import pytest
 from pypdf import PdfReader, PdfWriter
 
-from moorganiza.models import JobOptions, Operation, QualityProfile
-from moorganiza.services import pdfs
-from moorganiza.services.pdfs import (
+from moconverte.models import JobOptions, Operation, QualityProfile
+from moconverte.services import pdfs
+from moconverte.services.pdfs import (
     PasswordProtectedPdfError,
     compress_pdf,
     extract_pages,

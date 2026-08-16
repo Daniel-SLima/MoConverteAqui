@@ -5,7 +5,7 @@ from pathlib import Path
 
 def default_output_dir() -> Path:
     """Return the default results directory without creating it."""
-    return Path.home() / "Documents" / "MoOrganizaAqui - Resultados"
+    return Path.home() / "Documents" / "MoConverteAqui - Resultados"
 
 
 def safe_output_path(

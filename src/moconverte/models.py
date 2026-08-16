@@ -1,4 +1,4 @@
-"""Shared data models for MoOrganizaAqui jobs."""
+"""Shared data models for MoConverteAqui jobs."""
 
 from dataclasses import dataclass, field
 from enum import StrEnum

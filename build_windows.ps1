@@ -3,9 +3,9 @@ $ErrorActionPreference = "Stop"
 $repositoryRoot = Split-Path -Parent $PSCommandPath
 Set-Location $repositoryRoot
 
-python -m PyInstaller --noconfirm --clean --windowed --name MoOrganizaAqui --icon assets\moorganiza-logo.ico --add-data "assets\moorganiza-logo.ico;assets" --paths src --collect-all fitz --collect-all PIL --collect-all pypdf src/moorganiza/__main__.py
+python -m PyInstaller --noconfirm --clean --windowed --name MoConverteAqui --icon assets\moconverte-logo.ico --add-data "assets\moconverte-logo.ico;assets" --paths src --collect-all fitz --collect-all PIL --collect-all pypdf src/moconverte/__main__.py
 
-$executable = Join-Path $repositoryRoot "dist\MoOrganizaAqui\MoOrganizaAqui.exe"
+$executable = Join-Path $repositoryRoot "dist\MoConverteAqui\MoConverteAqui.exe"
 if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) {
     throw "PyInstaller completed without creating $executable"
 }

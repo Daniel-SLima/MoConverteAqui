@@ -12,11 +12,11 @@ from PySide6.QtWidgets import (
     QPushButton, QStackedWidget, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
 )
 
-from moorganiza.models import JobOptions, JobResult, Operation
-from moorganiza.services.outputs import safe_output_path
-from moorganiza.services.queue import BatchJob
-from moorganiza.ui.theme import APP_STYLESHEET
-from moorganiza.ui.workflow import AppServices, OPERATION_TITLES, ProgressPage, ResultsPage, WorkflowPage, _service, parse_ranges
+from moconverte.models import JobOptions, JobResult, Operation
+from moconverte.services.outputs import safe_output_path
+from moconverte.services.queue import BatchJob
+from moconverte.ui.theme import APP_STYLESHEET
+from moconverte.ui.workflow import AppServices, OPERATION_TITLES, ProgressPage, ResultsPage, WorkflowPage, _service, parse_ranges
 
 
 class MainWindow(QMainWindow):
@@ -25,7 +25,7 @@ class MainWindow(QMainWindow):
     def __init__(self, services: object | None = None) -> None:
         super().__init__()
         self.services = services or AppServices()
-        self.setWindowTitle("MoOrganizaAqui")
+        self.setWindowTitle("MoConverteAqui")
         self.setWindowIcon(QIcon(str(_app_icon_path())))
         self.resize(900, 680)
         self.setStyleSheet(APP_STYLESHEET)
@@ -44,7 +44,7 @@ class MainWindow(QMainWindow):
 
     def _home_page(self) -> QWidget:
         page = QWidget(); root = QVBoxLayout(page); root.setContentsMargins(30, 26, 30, 26)
-        title = QLabel("MoOrganizaAqui"); title.setObjectName("title"); root.addWidget(title)
+        title = QLabel("MoConverteAqui"); title.setObjectName("title"); root.addWidget(title)
         root.addWidget(QLabel("Organize e reduza imagens e PDFs no seu computador. Sem conta, sem nuvem."))
         cards = QHBoxLayout(); left = QVBoxLayout(); right = QVBoxLayout()
         for index, operation in enumerate(Operation):
@@ -147,4 +147,4 @@ def run_app() -> int:
 def _app_icon_path() -> Path:
     """Return the logo location in source runs and in the bundled executable."""
     bundle_dir = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[3]))
-    return bundle_dir / "assets" / "moorganiza-logo.ico"
+    return bundle_dir / "assets" / "moconverte-logo.ico"

@@ -15,12 +15,12 @@ from PySide6.QtWidgets import (
     QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
 )
 
-from moorganiza.models import JobOptions, JobResult, Operation, QualityProfile
-from moorganiza.services.history import HistoryStore
-from moorganiza.services.images import images_to_pdf
-from moorganiza.services.outputs import default_output_dir, safe_output_path
-from moorganiza.services.pdfs import merge_pdfs, split_pdf
-from moorganiza.services.queue import BatchJob, BatchWorker
+from moconverte.models import JobOptions, JobResult, Operation, QualityProfile
+from moconverte.services.history import HistoryStore
+from moconverte.services.images import images_to_pdf
+from moconverte.services.outputs import default_output_dir, safe_output_path
+from moconverte.services.pdfs import merge_pdfs, split_pdf
+from moconverte.services.queue import BatchJob, BatchWorker
 
 
 OPERATION_TITLES = {

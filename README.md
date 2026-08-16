@@ -1,39 +1,50 @@
-# MoOrganizaAqui
+# MoConverteAqui
 
-MoOrganizaAqui is a Windows-only desktop application for organizing and
-compressing images and PDF documents. It works offline, never replaces source
-files, and does not require an account.
+Aplicativo gratuito para Windows que organiza, converte e reduz o tamanho de imagens e PDFs diretamente no computador. Não exige conta, não envia arquivos à internet e preserva os originais.
 
-## Development
+## Baixar e instalar
 
-Create and activate a virtual environment, then install the development and
-build dependencies:
+Na página de [Releases](../../releases), baixe `Instalar-MoConverteAqui.exe`, execute o instalador e abra o programa pelo Menu Iniciar ou pelo atalho da área de trabalho.
+
+> O Windows pode exibir um aviso porque o programa ainda não possui assinatura digital. Se o arquivo foi baixado deste repositório oficial, escolha **Mais informações → Executar assim mesmo**.
+
+## O que o programa faz
+
+- Comprime imagens JPG, PNG e WebP, com perfil recomendado ou ajuste manual de qualidade e tamanho.
+- Corrige automaticamente a orientação de fotos.
+- Transforma uma ou várias imagens em PDF, permitindo organizar a ordem.
+- Comprime PDFs e avisa quando a redução transforma texto selecionável em imagem.
+- Junta PDFs, divide por intervalos, extrai páginas e gira páginas selecionadas.
+- Converte páginas de PDF em imagens.
+- Processa arquivos em lote sem interromper os demais quando um arquivo apresenta erro.
+- Mantém histórico local e mostra a economia de espaço obtida.
+
+## Privacidade e compatibilidade
+
+- Funciona offline no Windows 64 bits.
+- Não precisa de Python instalado.
+- Não possui login, conta ou armazenamento em nuvem.
+- Os arquivos originais nunca são substituídos; os resultados são salvos separadamente.
+
+## Para desenvolvimento
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
 python -m pip install -e ".[test,build]"
-```
-
-Run the focused UI smoke test or the full suite:
-
-```powershell
-python -m pytest tests/ui/test_workflow.py -v
 python -m pytest -v
+python -m moconverte
 ```
 
-Launch the development application with `python -m moorganiza`.
-
-## Windows package
-
-Build the Windows desktop application from the repository root:
+## Gerar os arquivos do Windows
 
 ```powershell
-.\build_windows.ps1
+.\build_windows.ps1       # pasta com o executável
+.\build_installer.ps1     # instalador único para distribuição
 ```
 
-The resulting executable is
-`dist\MoOrganizaAqui\MoOrganizaAqui.exe`. The application runs completely
-offline and has no account or login requirement. Source files are kept intact;
-outputs are written separately by the application.
+O instalador é criado em `installer-output\Instalar-MoConverteAqui.exe`.
+
+## Licença
+
+Uso não comercial. Consulte os termos das bibliotecas incluídas antes de redistribuir comercialmente.

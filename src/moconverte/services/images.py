@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from moorganiza.models import JobOptions, JobResult, QualityProfile
+from moconverte.models import JobOptions, JobResult, QualityProfile
 
 
 @dataclass(frozen=True, slots=True)

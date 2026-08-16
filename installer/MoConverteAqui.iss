@@ -1,7 +1,7 @@
-#define AppName "MoOrganizaAqui"
+#define AppName "MoConverteAqui"
 #define AppVersion "1.0.0"
-#define AppPublisher "MoOrganizaAqui"
-#define AppExeName "MoOrganizaAqui.exe"
+#define AppPublisher "MoConverteAqui"
+#define AppExeName "MoConverteAqui.exe"
 
 [Setup]
 AppId={{B5A17C9F-87DC-4420-94E6-32EE7C5D95C7}
@@ -12,10 +12,10 @@ DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 OutputDir=..\installer-output
-OutputBaseFilename=Instalar-MoOrganizaAqui
-SetupIconFile=..\assets\moorganiza-logo.ico
-WizardImageFile=..\assets\moorganiza-logo.png
-WizardSmallImageFile=..\assets\moorganiza-logo.png
+OutputBaseFilename=Instalar-MoConverteAqui
+SetupIconFile=..\assets\moconverte-logo.ico
+WizardImageFile=..\assets\moconverte-logo.png
+WizardSmallImageFile=..\assets\moconverte-logo.png
 Compression=lzma2
 SolidCompression=yes
 ArchitecturesAllowed=x64compatible
@@ -29,12 +29,12 @@ Name: "portuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
 Name: "desktopicon"; Description: "Criar atalho na área de trabalho"; GroupDescription: "Atalhos adicionais:"; Flags: unchecked
 
 [Files]
-Source: "..\dist\MoOrganizaAqui\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "..\assets\moorganiza-logo.ico"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\dist\MoConverteAqui\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\assets\moconverte-logo.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\moorganiza-logo.ico"
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\moorganiza-logo.ico"; Tasks: desktopicon
+Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\moconverte-logo.ico"
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\moconverte-logo.ico"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\{#AppExeName}"; Description: "Abrir {#AppName}"; Flags: nowait postinstall skipifsilent

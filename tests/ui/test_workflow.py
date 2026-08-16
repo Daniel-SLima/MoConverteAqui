@@ -4,9 +4,9 @@ pytest.importorskip("PySide6")
 pytest.importorskip("pytestqt")
 
 from PySide6.QtWidgets import QPushButton
-from moorganiza.models import Operation
-from moorganiza.ui.main_window import MainWindow
-from moorganiza.ui.workflow import WorkflowPage
+from moconverte.models import Operation
+from moconverte.ui.main_window import MainWindow
+from moconverte.ui.workflow import WorkflowPage
 
 
 def test_home_has_six_operations_and_no_account_controls(qtbot):

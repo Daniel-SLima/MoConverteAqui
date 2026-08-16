@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from moorganiza.services.outputs import safe_output_path
+from moconverte.services.outputs import safe_output_path
 
 
 def test_safe_output_path_preserves_source_and_avoids_collisions(tmp_path: Path):

@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from moorganiza.models import JobResult
+from moconverte.models import JobResult
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,7 +43,7 @@ class HistoryStore:
     def __init__(self, path: Path | None = None) -> None:
         if path is None:
             local_app_data = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
-            path = local_app_data / "MoOrganizaAqui" / "settings.json"
+            path = local_app_data / "MoConverteAqui" / "settings.json"
         self.path = Path(path)
 
     def record(self, result: JobResult) -> None:

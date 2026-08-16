@@ -10,7 +10,7 @@ except ModuleNotFoundError:  # pragma: no cover - depends on packaged runtime
 from PIL import Image
 from pypdf import PdfReader, PdfWriter
 
-from moorganiza.models import JobOptions, JobResult, QualityProfile
+from moconverte.models import JobOptions, JobResult, QualityProfile
 
 
 class PasswordProtectedPdfError(ValueError):

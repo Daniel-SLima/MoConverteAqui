@@ -3,8 +3,8 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from moorganiza.models import JobOptions, Operation
-from moorganiza.services.images import images_to_pdf, inspect_image, process_image
+from moconverte.models import JobOptions, Operation
+from moconverte.services.images import images_to_pdf, inspect_image, process_image
 
 
 @pytest.fixture

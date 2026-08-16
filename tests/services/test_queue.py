@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from moorganiza.models import JobOptions, JobResult, Operation
-from moorganiza.services.queue import BatchJob, BatchWorker
+from moconverte.models import JobOptions, JobResult, Operation
+from moconverte.services.queue import BatchJob, BatchWorker
 
 
 def test_worker_continues_after_one_file_fails(qtbot, tmp_path: Path):

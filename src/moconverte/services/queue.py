@@ -47,10 +47,10 @@ except ModuleNotFoundError:  # pragma: no cover - exercised only in the offline 
 from PIL import UnidentifiedImageError
 from pypdf.errors import PdfReadError
 
-from moorganiza.models import JobOptions, JobResult, Operation
-from moorganiza.services.images import process_image
-from moorganiza.services.outputs import safe_output_path
-from moorganiza.services.pdfs import PasswordProtectedPdfError, compress_pdf, pdf_to_images
+from moconverte.models import JobOptions, JobResult, Operation
+from moconverte.services.images import process_image
+from moconverte.services.outputs import safe_output_path
+from moconverte.services.pdfs import PasswordProtectedPdfError, compress_pdf, pdf_to_images
 
 
 Processor = Callable[[Path, Path, JobOptions], JobResult | list[JobResult]]
