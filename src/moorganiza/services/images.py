@@ -54,7 +54,9 @@ def process_image(source: Path, target: Path, options: JobOptions) -> JobResult:
     try:
         with Image.open(source) as opened_image:
             image = ImageOps.exif_transpose(opened_image)
-            image = _resize_to_max_dimension(image, options.max_dimension)
+            image = _resize_to_constraints(
+                image, options.max_dimension, options.width, options.height
+            )
             if output_format == "JPEG" and image.mode not in {"RGB", "L"}:
                 image = image.convert("RGB")
 
@@ -69,10 +71,23 @@ def process_image(source: Path, target: Path, options: JobOptions) -> JobResult:
     return result
 
 
-def _resize_to_max_dimension(image: Image.Image, max_dimension: int | None) -> Image.Image:
-    if max_dimension is None or max_dimension <= 0 or max(image.size) <= max_dimension:
+def _resize_to_constraints(
+    image: Image.Image,
+    max_dimension: int | None,
+    width: int | None,
+    height: int | None,
+) -> Image.Image:
+    scales = [1.0]
+    if max_dimension is not None and max_dimension > 0:
+        scales.append(max_dimension / max(image.size))
+    if width is not None and width > 0:
+        scales.append(width / image.width)
+    if height is not None and height > 0:
+        scales.append(height / image.height)
+
+    scale = min(scales)
+    if scale >= 1:
         return image
-    scale = max_dimension / max(image.size)
     size = (round(image.width * scale), round(image.height * scale))
     return image.resize(size, Image.Resampling.LANCZOS)
 

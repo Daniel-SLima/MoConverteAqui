@@ -28,6 +28,8 @@ class JobOptions:
     profile: QualityProfile = QualityProfile.RECOMMENDED
     manual_quality: int | None = None
     max_dimension: int | None = None
+    width: int | None = None
+    height: int | None = None
 
 
 @dataclass(slots=True)

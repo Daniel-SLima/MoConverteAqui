@@ -58,3 +58,40 @@ def test_low_manual_quality_returns_nonblocking_warning(tmp_path: Path, jpeg_fil
     assert result.success is True
     assert result.output_path.exists()
     assert "legibilidade" in result.warnings[0].lower()
+
+
+@pytest.mark.parametrize(
+    ("width", "height", "expected_size"),
+    [
+        (800, None, (800, 450)),
+        (None, 450, (800, 450)),
+        (800, 300, (533, 300)),
+    ],
+)
+def test_process_image_resizes_to_optional_constraints_preserving_aspect_ratio(
+    tmp_path: Path,
+    jpeg_file: Path,
+    width: int | None,
+    height: int | None,
+    expected_size: tuple[int, int],
+):
+    result = process_image(
+        jpeg_file,
+        tmp_path / "resized.jpg",
+        JobOptions(Operation.COMPRESS_IMAGE, width=width, height=height),
+    )
+
+    assert result.success is True
+    assert Image.open(result.output_path).size == expected_size
+
+
+def test_low_max_dimension_returns_nonblocking_warning(tmp_path: Path, jpeg_file: Path):
+    result = process_image(
+        jpeg_file,
+        tmp_path / "compact.jpg",
+        JobOptions(Operation.COMPRESS_IMAGE, max_dimension=1000),
+    )
+
+    assert result.success is True
+    assert Image.open(result.output_path).size == (1000, 562)
+    assert "legibilidade" in result.warnings[0].lower()
