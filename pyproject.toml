@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moorganiza"
+version = "0.1.0"
+description = "Offline Windows desktop document organizer and compressor"
+requires-python = ">=3.12"
+dependencies = [
+    "Pillow>=10",
+    "PyMuPDF>=1.24",
+    "PySide6>=6.7",
+    "pypdf>=4.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
