@@ -4,7 +4,9 @@ Aplicativo gratuito para Windows que organiza, converte e reduz o tamanho de ima
 
 ## Baixar e instalar
 
-Na página de [Releases](../../releases), baixe `Instalar-MoConverteAqui.exe`, execute o instalador e abra o programa pelo Menu Iniciar ou pelo atalho da área de trabalho.
+[**⬇ Baixar e instalar o MoConverteAqui para Windows**](https://github.com/Daniel-SLima/MoConverteAqui/releases/download/v1.0.0/Instalar-MoConverteAqui.exe)
+
+Depois do download, execute `Instalar-MoConverteAqui.exe` e abra o programa pelo Menu Iniciar ou pelo atalho da área de trabalho.
 
 > O Windows pode exibir um aviso porque o programa ainda não possui assinatura digital. Se o arquivo foi baixado deste repositório oficial, escolha **Mais informações → Executar assim mesmo**.
 
