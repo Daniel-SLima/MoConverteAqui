@@ -3,10 +3,13 @@ from pathlib import Path
 import pytest
 from pypdf import PdfReader, PdfWriter
 
+from moorganiza.models import JobOptions, Operation, QualityProfile
 from moorganiza.services.pdfs import (
     PasswordProtectedPdfError,
+    compress_pdf,
     extract_pages,
     merge_pdfs,
+    pdf_to_images,
     rotate_pages,
     split_pdf,
 )
@@ -101,3 +104,32 @@ def test_extract_pages_rejects_non_one_based_unsorted_or_out_of_range_selection(
         extract_pages(two_page_pdf, target, pages)
 
     assert not target.exists()
+
+
+def test_pdf_to_images_writes_one_png_per_page(tmp_path: Path, two_page_pdf: Path):
+    results = pdf_to_images(
+        two_page_pdf, tmp_path, JobOptions(Operation.PDF_TO_IMAGES)
+    )
+
+    assert [item.output_path.name for item in results] == [
+        "two-page_page_1.png",
+        "two-page_page_2.png",
+    ]
+    assert [item.success for item in results] == [True, True]
+
+
+def test_compress_pdf_rasterizes_pages_and_warns_that_text_is_not_selectable(
+    tmp_path: Path, two_page_pdf: Path
+):
+    target = tmp_path / "compressed.pdf"
+
+    result = compress_pdf(
+        two_page_pdf,
+        target,
+        JobOptions(Operation.COMPRESS_PDF, profile=QualityProfile.SMALLER_FILE),
+    )
+
+    assert result.success is True
+    assert len(PdfReader(target).pages) == 2
+    assert any("texto" in warning.lower() and "imagem" in warning.lower() for warning in result.warnings)
+    assert two_page_pdf.exists()

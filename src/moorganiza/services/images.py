@@ -31,6 +31,12 @@ _OUTPUT_FORMATS = {
     ".webp": "WEBP",
 }
 
+_PROFILE_DPI = {
+    QualityProfile.RECOMMENDED: 150,
+    QualityProfile.SMALLER_FILE: 110,
+    QualityProfile.BETTER_QUALITY: 220,
+}
+
 
 def inspect_image(source: Path) -> ImageInfo:
     """Return the source image's file format and stored dimensions."""
@@ -69,6 +75,42 @@ def process_image(source: Path, target: Path, options: JobOptions) -> JobResult:
     result = JobResult.success_for(source, target, source.stat().st_size, target.stat().st_size)
     result.warnings.extend(warnings)
     return result
+
+
+def images_to_pdf(sources: list[Path], target: Path, options: JobOptions) -> JobResult:
+    """Combine source images in the user's order without changing them."""
+    if not sources:
+        raise ValueError("Selecione ao menos uma imagem para converter.")
+
+    normalized_sources = [Path(source) for source in sources]
+    target = Path(target)
+    if any(source.resolve() == target.resolve() for source in normalized_sources):
+        raise ValueError("O arquivo de saída não pode substituir o original.")
+
+    try:
+        prepared_images: list[Image.Image] = []
+        for source in normalized_sources:
+            with Image.open(source) as opened_image:
+                prepared_images.append(ImageOps.exif_transpose(opened_image).convert("RGB"))
+
+        target.parent.mkdir(parents=True, exist_ok=True)
+        dpi = _PROFILE_DPI[options.profile]
+        prepared_images[0].save(
+            target,
+            "PDF",
+            save_all=True,
+            append_images=prepared_images[1:],
+            resolution=dpi,
+        )
+    except (OSError, UnidentifiedImageError) as error:
+        return JobResult.failure_for(normalized_sources[0], str(error))
+
+    return JobResult.success_for(
+        normalized_sources[0],
+        target,
+        sum(source.stat().st_size for source in normalized_sources),
+        target.stat().st_size,
+    )
 
 
 def _resize_to_constraints(

@@ -4,7 +4,7 @@ import pytest
 from PIL import Image
 
 from moorganiza.models import JobOptions, Operation
-from moorganiza.services.images import inspect_image, process_image
+from moorganiza.services.images import images_to_pdf, inspect_image, process_image
 
 
 @pytest.fixture
@@ -21,6 +21,20 @@ def rotated_jpeg(tmp_path: Path) -> Path:
 def jpeg_file(tmp_path: Path) -> Path:
     source = tmp_path / "photo.jpg"
     Image.new("RGB", (1600, 900), color="blue").save(source)
+    return source
+
+
+@pytest.fixture
+def red_png(tmp_path: Path) -> Path:
+    source = tmp_path / "red.png"
+    Image.new("RGB", (80, 40), color="red").save(source)
+    return source
+
+
+@pytest.fixture
+def blue_png(tmp_path: Path) -> Path:
+    source = tmp_path / "blue.png"
+    Image.new("RGB", (40, 80), color="blue").save(source)
     return source
 
 
@@ -95,3 +109,18 @@ def test_low_max_dimension_returns_nonblocking_warning(tmp_path: Path, jpeg_file
     assert result.success is True
     assert Image.open(result.output_path).size == (1000, 562)
     assert "legibilidade" in result.warnings[0].lower()
+
+
+def test_images_to_pdf_keeps_user_order(tmp_path: Path, red_png: Path, blue_png: Path):
+    target = tmp_path / "photos.pdf"
+
+    result = images_to_pdf(
+        [red_png, blue_png], target, JobOptions(Operation.IMAGES_TO_PDF)
+    )
+
+    from pypdf import PdfReader
+
+    assert result.success is True
+    assert len(PdfReader(target).pages) == 2
+    assert red_png.exists()
+    assert blue_png.exists()
