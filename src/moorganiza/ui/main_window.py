@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
     QApplication, QFrame, QHBoxLayout, QLabel, QLineEdit, QMainWindow,
     QPushButton, QStackedWidget, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
@@ -25,6 +26,7 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.services = services or AppServices()
         self.setWindowTitle("MoOrganizaAqui")
+        self.setWindowIcon(QIcon(str(_app_icon_path())))
         self.resize(900, 680)
         self.setStyleSheet(APP_STYLESHEET)
         self._worker = None
@@ -140,3 +142,9 @@ def run_app() -> int:
     application = QApplication.instance() or QApplication(sys.argv)
     window = MainWindow(); window.show()
     return application.exec()
+
+
+def _app_icon_path() -> Path:
+    """Return the logo location in source runs and in the bundled executable."""
+    bundle_dir = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[3]))
+    return bundle_dir / "assets" / "moorganiza-logo.ico"
