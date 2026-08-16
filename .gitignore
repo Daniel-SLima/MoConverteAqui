@@ -6,5 +6,6 @@ build/
 dist/
 *.spec
 *.egg-info/
+installer-output/
 .worktrees/
 .superpowers/

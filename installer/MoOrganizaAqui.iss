@@ -1,0 +1,39 @@
+#define AppName "MoOrganizaAqui"
+#define AppVersion "1.0.0"
+#define AppPublisher "MoOrganizaAqui"
+#define AppExeName "MoOrganizaAqui.exe"
+
+[Setup]
+AppId={{B5A17C9F-87DC-4420-94E6-32EE7C5D95C7}
+AppName={#AppName}
+AppVersion={#AppVersion}
+AppPublisher={#AppPublisher}
+DefaultDirName={autopf}\{#AppName}
+DefaultGroupName={#AppName}
+DisableProgramGroupPage=yes
+OutputDir=..\installer-output
+OutputBaseFilename=Instalar-MoOrganizaAqui
+SetupIconFile=..\assets\moorganiza-logo.ico
+WizardImageFile=..\assets\moorganiza-logo.png
+WizardSmallImageFile=..\assets\moorganiza-logo.png
+Compression=lzma2
+SolidCompression=yes
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+UninstallDisplayIcon={app}\{#AppExeName}
+
+[Languages]
+Name: "portuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
+
+[Tasks]
+Name: "desktopicon"; Description: "Criar atalho na área de trabalho"; GroupDescription: "Atalhos adicionais:"; Flags: unchecked
+
+[Files]
+Source: "..\dist\MoOrganizaAqui\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+[Icons]
+Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\{#AppExeName}"
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\{#AppExeName}"; Tasks: desktopicon
+
+[Run]
+Filename: "{app}\{#AppExeName}"; Description: "Abrir {#AppName}"; Flags: nowait postinstall skipifsilent
